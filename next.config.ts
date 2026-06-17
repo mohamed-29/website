@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Defaults are fine; Next 16 does not run ESLint during `next build`.
 };
 
 export default nextConfig;

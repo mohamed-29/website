@@ -1,26 +1,301 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/*  Design tokens — "Build Lab": graphite + neon indigo/cyan + amber   */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #070a14;
+  --bg-2: #0a0e1c;
+  --surface: #0e1426;
+  --surface-2: #121a30;
+  --line: #1e2742;
+  --line-bright: #2c3a63;
+  --fg: #eef1fb;
+  --muted: #9aa6c9;
+  --muted-2: #6b779c;
+
+  --indigo: #6366f1;
+  --indigo-bright: #818cf8;
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+  --teal: #2dd4bf;
+  --emerald: #34d399;
+  --amber: #f59e0b;
+  --amber-bright: #fbbf24;
+  --pink: #f472b6;
+
+  /* track accents */
+  --ai: #818cf8;       /* indigo/violet */
+  --web: #2dd4bf;      /* teal/cyan */
+  --robot: #fbbf24;    /* amber */
+
+  --radius: 20px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-bright: var(--line-bright);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+
+  --color-indigo: var(--indigo);
+  --color-indigo-bright: var(--indigo-bright);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --color-teal: var(--teal);
+  --color-emerald: var(--emerald);
+  --color-amber: var(--amber);
+  --color-amber-bright: var(--amber-bright);
+  --color-pink: var(--pink);
+
+  --color-ai: var(--ai);
+  --color-web: var(--web);
+  --color-robot: var(--robot);
+
+  --font-display: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: var(--font-body), "DM Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-ar: var(--font-ar), "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --radius-xl2: 28px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+* {
+  border-color: var(--line);
 }
-
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Arabic / RTL typography swap */
+[dir="rtl"] body,
+[lang="ar"] body {
+  font-family: var(--font-ar), system-ui, sans-serif;
+}
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+[dir="rtl"] .font-display {
+  font-family: var(--font-ar), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.font-mono,
+.font-mono-keep {
+  font-family: var(--font-mono), var(--font-ar), ui-monospace, monospace;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--indigo) 45%, transparent);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--indigo), var(--violet));
+  border-radius: 99px;
+  border: 3px solid var(--bg-2);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+.text-gradient {
+  background: linear-gradient(100deg, var(--indigo-bright), var(--cyan) 55%, var(--amber-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-soft {
+  background: linear-gradient(100deg, #fff, var(--indigo-bright) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--line-bright) 70%, transparent);
+}
+
+.card {
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--surface-2) 60%, transparent), color-mix(in oklab, var(--surface) 92%, transparent));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  position: relative;
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s, box-shadow .4s;
+}
+.card:hover {
+  border-color: var(--line-bright);
+  box-shadow: 0 24px 60px -28px rgba(99,102,241,.45);
+}
+
+/* thin bright top edge on hover for cards */
+.edge-top::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent, var(--indigo-bright)), transparent);
+  opacity: 0; transition: opacity .4s;
+}
+.edge-top:hover::before { opacity: 1; }
+
+.mono-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+[dir="rtl"] .mono-label {
+  letter-spacing: 0.12em;
+  text-transform: none;
+  font-family: var(--font-ar), system-ui, sans-serif;
+}
+
+/* Blueprint grid background */
+.blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 60%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+.blueprint-fade {
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 35%, transparent 80%);
+}
+
+.dotgrid {
+  background-image: radial-gradient(color-mix(in oklab, var(--line-bright) 80%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Glow orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .5;
+  pointer-events: none;
+}
+
+.noise::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: .025;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.ring-accent {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent, var(--indigo)) 40%, transparent),
+              0 0 30px -6px color-mix(in oklab, var(--accent, var(--indigo)) 55%, transparent);
+}
+
+.divider-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-bright), transparent);
+}
+
+.btn-glow {
+  position: relative;
+  isolation: isolate;
+}
+.btn-glow::before {
+  content: "";
+  position: absolute; inset: -1px; z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(100deg, var(--indigo), var(--violet) 50%, var(--cyan));
+  filter: blur(14px);
+  opacity: .55;
+  transition: opacity .35s;
+}
+.btn-glow:hover::before { opacity: .9; }
+
+/* ------------------------------------------------------------------ */
+/*  Keyframes                                                          */
+/* ------------------------------------------------------------------ */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+@keyframes float-y-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-26px) rotate(2deg); }
+}
+@keyframes drift {
+  0% { transform: translate(0,0); }
+  33% { transform: translate(30px,-22px); }
+  66% { transform: translate(-22px,18px); }
+  100% { transform: translate(0,0); }
+}
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+@keyframes shimmer { 100% { background-position: 200% center; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes pulse-ring {
+  0% { transform: scale(.95); opacity: .7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes gridmove {
+  from { background-position: 0 0; }
+  to { background-position: 46px 46px; }
+}
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-12deg); }
+  60%, 100% { transform: translateX(220%) skewX(-12deg); }
+}
+
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-float-slow { animation: float-y-slow 9s ease-in-out infinite; }
+.animate-drift { animation: drift 18s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 26s linear infinite; }
+.blink { animation: blink 1.1s step-end infinite; }
+.animate-gridmove { animation: gridmove 7s linear infinite; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+[dir="rtl"] .marquee-track { animation-direction: reverse; }
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
