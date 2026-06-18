@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { LangProvider } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className={`${display.variable} ${body.variable} ${mono.variable} ${arabic.variable} antialiased`}
       >
         <LangProvider>{children}</LangProvider>
+        <Analytics />
       </body>
     </html>
   );
